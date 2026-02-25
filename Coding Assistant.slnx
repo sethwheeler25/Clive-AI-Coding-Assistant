@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Clive/clive.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="Coding Assistant/Coding Assistant.csproj" />
+</Solution>

@@ -1,0 +1,80 @@
+### Health Check
+GET http://localhost:5000/api/CodeAssistant/health
+
+###
+
+### Get Available Models
+GET http://localhost:5000/api/CodeAssistant/models
+
+###
+
+### Analyze Code for Bugs
+POST http://localhost:5000/api/CodeAssistant/analyze
+Content-Type: application/json
+
+{
+  "code": "public void ProcessData(string data) {\n    var result = data.ToUpper();\n    Console.WriteLine(result);\n}",
+  "language": "csharp",
+  "analysisType": "bugs"
+}
+
+###
+
+### Analyze Code for Performance
+POST http://localhost:5000/api/CodeAssistant/analyze
+Content-Type: application/json
+
+{
+  "code": "public List<int> GetNumbers() {\n    var list = new List<int>();\n    for(int i = 0; i < 1000000; i++) {\n        list.Add(i);\n    }\n    return list;\n}",
+  "language": "csharp",
+  "analysisType": "performance"
+}
+
+###
+
+### Analyze Code for Security
+POST http://localhost:5000/api/CodeAssistant/analyze
+Content-Type: application/json
+
+{
+  "code": "public void ExecuteCommand(string userInput) {\n    Process.Start(userInput);\n}",
+  "language": "csharp",
+  "analysisType": "security"
+}
+
+###
+
+### Generate Code
+POST http://localhost:5000/api/CodeAssistant/generate
+Content-Type: application/json
+
+{
+  "description": "Create a generic repository pattern implementation for Entity Framework Core",
+  "language": "csharp",
+  "context": "Include methods for CRUD operations and support for async/await"
+}
+
+###
+
+### Refactor Code
+POST http://localhost:5000/api/CodeAssistant/refactor
+Content-Type: application/json
+
+{
+  "code": "public class DataService {\n    public void SaveData(string data) {\n        var conn = new SqlConnection(\"connectionString\");\n        conn.Open();\n        var cmd = new SqlCommand(\"INSERT INTO Data VALUES ('\" + data + \"')\", conn);\n        cmd.ExecuteNonQuery();\n    }\n}",
+  "language": "csharp",
+  "instructions": "Apply dependency injection, use parameterized queries to prevent SQL injection, and implement IDisposable pattern"
+}
+
+###
+
+### Explain Code
+POST http://localhost:5000/api/CodeAssistant/explain
+Content-Type: application/json
+
+{
+  "code": "var result = items\n    .Where(x => x.IsActive)\n    .GroupBy(x => x.Category)\n    .Select(g => new { Category = g.Key, Count = g.Count() })\n    .OrderByDescending(x => x.Count);",
+  "language": "csharp"
+}
+
+###
